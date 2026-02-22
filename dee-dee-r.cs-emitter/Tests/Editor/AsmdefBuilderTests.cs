@@ -388,5 +388,69 @@ namespace DeeDeeR.CsEmitter.Tests.Editor
 
             Assert.That(first, Is.EqualTo(second));
         }
+        
+        // -------------------------------------------------------------------------
+        // Deduplication
+        // -------------------------------------------------------------------------
+
+        [Test]
+        public void Emit_WithDuplicateReference_EmitsOnlyOnce()
+        {
+            var result = AsmdefBuilder.Build("com.deedeer.messagebus.tests")
+                .WithReference("com.deedeer.messagebus")
+                .WithReference("com.deedeer.messagebus")
+                .Emit();
+
+            var count = CountOccurrences(result, "\"com.deedeer.messagebus\"");
+            Assert.That(count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Emit_WithDuplicateIncludePlatform_EmitsOnlyOnce()
+        {
+            var result = AsmdefBuilder.Build("com.deedeer.messagebus.tests")
+                .WithIncludePlatform("Editor")
+                .WithIncludePlatform("Editor")
+                .Emit();
+
+            var count = CountOccurrences(result, "\"Editor\"");
+            Assert.That(count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Emit_WithEditorOnlyCalledTwice_EmitsOnlyOnce()
+        {
+            var result = AsmdefBuilder.Build("com.deedeer.messagebus.tests")
+                .WithEditorOnly()
+                .WithEditorOnly()
+                .Emit();
+
+            var count = CountOccurrences(result, "\"Editor\"");
+            Assert.That(count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Emit_WithDuplicateDefineConstraint_EmitsOnlyOnce()
+        {
+            var result = AsmdefBuilder.Build("com.deedeer.messagebus.tests")
+                .WithDefineConstraint("UNITY_INCLUDE_TESTS")
+                .WithDefineConstraint("UNITY_INCLUDE_TESTS")
+                .Emit();
+
+            var count = CountOccurrences(result, "\"UNITY_INCLUDE_TESTS\"");
+            Assert.That(count, Is.EqualTo(1));
+        }
+        
+        private static int CountOccurrences(string text, string value)
+        {
+            var count = 0;
+            var index = 0;
+            while ((index = text.IndexOf(value, index)) != -1)
+            {
+                count++;
+                index += value.Length;
+            }
+            return count;
+        }
     }
 }

@@ -39,7 +39,8 @@ namespace DeeDeeR.CsEmitter
         /// <returns>This builder instance for chaining.</returns>
         public AsmdefBuilder WithReference(string reference)
         {
-            _references.Add(reference);
+            if (!_references.Contains(reference))
+                _references.Add(reference);
             return this;
         }
 
@@ -50,7 +51,8 @@ namespace DeeDeeR.CsEmitter
         /// <returns>This builder instance for chaining.</returns>
         public AsmdefBuilder WithIncludePlatform(string platform)
         {
-            _includePlatforms.Add(platform);
+            if (!_includePlatforms.Contains(platform))
+                _includePlatforms.Add(platform);
             return this;
         }
 
@@ -61,8 +63,7 @@ namespace DeeDeeR.CsEmitter
         /// <returns>This builder instance for chaining.</returns>
         public AsmdefBuilder WithEditorOnly()
         {
-            _includePlatforms.Add("Editor");
-            return this;
+            return WithIncludePlatform("Editor");
         }
 
         /// <summary>
@@ -95,7 +96,8 @@ namespace DeeDeeR.CsEmitter
         /// <returns>This builder instance for chaining.</returns>
         public AsmdefBuilder WithDefineConstraint(string constraint)
         {
-            _defineConstraints.Add(constraint);
+            if (!_defineConstraints.Contains(constraint))
+                _defineConstraints.Add(constraint);
             return this;
         }
 
