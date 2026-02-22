@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.0.1-exp.7] - 2026-02-22
+
+### Added
+-  `AsmdefBuilder` — A new fluent builder for generating Unity Assembly Definition (`.asmdef`) files programmatically. Supports all standard asmdef fields including references, platform constraints, define constraints, version defines, and engine reference control.
+
 ## [0.0.1-exp.6] - 2026-02-22
 
 ### Added
