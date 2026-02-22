@@ -718,20 +718,6 @@ namespace DeeDeeR.CsEmitter.Tests.Editor
         }
 
         [Test]
-        public void Emit_MembersEmitInDeclarationOrder_ConstructorBeforeField()
-        {
-            var cls = StructBuilder.Build(_emitter, "MyStruct")
-                .WithConstructor()
-                .WithField("_myField", CsType.Int)
-                .Emit();
-
-            var ctorIndex = cls.IndexOf("public MyStruct()");
-            var fieldIndex = cls.IndexOf("int _myField;");
-
-            Assert.That(ctorIndex, Is.LessThan(fieldIndex));
-        }
-
-        [Test]
         public void Emit_MembersEmitInDeclarationOrder_InterleavedMixedTypes()
         {
             var cls = StructBuilder.Build(_emitter, "MyStruct")

@@ -16,6 +16,7 @@
 | [Member Builders](member-builders.md) | Fields, properties, constructors, and methods |
 | [CodeBlockBuilder](code-block-builder.md) | Generating statements inside method and constructor bodies |
 | [XmlDocBuilder](xml-doc-builder.md) | Attaching `///` XML documentation to any member |
+| [AsmdefBuilder](asmdef-builder.md) | Generating Unity assembly definition files programmatically |
 | [Advanced Patterns](advanced-patterns.md) | Out-parameter overloads, collection helpers, and a complete worked example |
 
 ---
@@ -63,6 +64,7 @@ FileBuilder.Build("Generated/EventBus.cs")
 | `ConstructorBuilder` | Generates a constructor |
 | `MethodBuilder` | Generates a method |
 | `CodeBlockBuilder` | Generates imperative statements inside bodies |
+| `AsmdefBuilder` | Generates Unity assembly definition (`.asmdef`) files |
 | `CsType` | Represents a C# type, including generics |
 | `XmlDocBuilder` | Generates `///` XML documentation comments |
 | `Visibility` | Enum of C# access modifiers |
